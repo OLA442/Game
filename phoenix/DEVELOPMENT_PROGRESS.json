@@ -1,0 +1,28 @@
+{
+  "project": "Project Phoenix",
+  "updated": "2026-11-10",
+  "map": "Existing compound kept. One island, river to the horizon, swim limit 480.",
+  "audit": {
+    "critical": [],
+    "high": [
+      "rock_09 was scaled uniformly. The source mesh is 6cm wide and 3cm tall, so the shore stones were flat discs. Scale is now taller than it is wide.",
+      "Compound trees were cylinders with sphere crowns. They now instance the decimated quiver and pachira meshes."
+    ],
+    "medium": [
+      "Sunset HDRI horizon cut was 0.4, which hid the coloured clouds. Cut is 0.1. Dark city pixels near the horizon are still replaced so they do not read as a mainland.",
+      "ocean.glb is a 379,202 triangle plane plus a cloud card, with no textures and no animation. It is not imported."
+    ],
+    "cosmetic": [
+      "Leaf textures are JPEG, so they have no alpha cutout. The leaf shape is the mesh.",
+      "stone_01 blend and source gltf are not instanced. Four decimated rock meshes are already placed."
+    ],
+    "not_tested": [
+      "Android frame time on Snapdragon 732G",
+      "Character face close-up",
+      "Swim animation clip (none is in the pack)"
+    ]
+  },
+  "godot_boot": "Godot 4.4.1 headless quit-after 1. ISLAND_READY. No SCRIPT ERROR.",
+  "triangle_budget": "Source meshes stay decimated. ocean.glb excluded. Placeholder tree spheres removed.",
+  "next": "Open project.godot in Godot 4.4 and press F5. The browser Compound Yard preview does not load these HDRIs."
+}

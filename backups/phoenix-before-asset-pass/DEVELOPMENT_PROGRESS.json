@@ -1,0 +1,21 @@
+{
+  "project": "Project Phoenix",
+  "updated": "2026-10-30",
+  "map": "Existing compound kept. New island apron, river, and first district added around it.",
+  "completed": [
+    "Server-selected sunset and thunderstorm weather",
+    "Island shoreline around the existing compound",
+    "Animated river shader tied to the weather profile",
+    "Swimming, diving, oxygen, and a distant current",
+    "Barracks with two floors, stair ramps, door, and window gaps",
+    "House, open workshop, warehouse, checkpoint, pier, hill"
+  ],
+  "not_done": [
+    "Measured Android frame time",
+    "A real swim animation clip",
+    "Screen-space refraction",
+    "Every listed district at the same detail level",
+    "Visual confirmation of lighting and door clearance"
+  ],
+  "next": "Play the south shore, enter the barracks, swim past the pier, and return. Then add the remaining building variations only if that loop feels right."
+}

@@ -1,0 +1,782 @@
+PROJECT PHOENIX
+
+ULTIMATE DYNAMIC WEATHER & BATTLEFIELD ATMOSPHERE SYSTEM
+
+Godot 4 | Cinematic Sunset | Tropical Thunderstorm | Wind Physics | Warfare Environment
+
+MISSION:
+
+Continue developing my EXISTING Godot 4 military shooter project.
+
+Do not rebuild the map. Do not replace existing characters, animations, weapons, textures, gameplay scripts, or working features.
+
+The current environment already contains animated trees responding to wind. Preserve and improve that system.
+
+Your task is to create TWO visually impressive, realistic, optimized, and independently selectable environmental conditions:
+
+ENVIRONMENT 01 — GOLDEN SUNSET BATTLEFIELD
+
+ENVIRONMENT 02 — TROPICAL THUNDERSTORM BATTLEFIELD
+
+Both environments must use the same existing map and support the same gameplay systems.
+
+I want the environments to feel alive, physically believable, cinematic, and immersive.
+
+The final result must be a functioning Godot 4 weather system, not simply two different sky textures.
+
+---
+
+PHASE 1 — PRESERVE THE EXISTING PROJECT
+
+Before making changes:
+
+1. Inspect the existing Godot project.
+2. Identify the current environment, lighting, materials, and animated vegetation.
+3. Preserve all working scripts and scenes.
+4. Create a backup of the current project.
+5. Identify existing performance limitations.
+6. Integrate the new systems without breaking existing features.
+
+Do not change the map layout unnecessarily.
+
+Preserve the existing PBR materials and ground appearance wherever possible.
+
+Do not replace working assets with inferior ones.
+
+---
+
+PHASE 2 — BUILD TWO SEPARATE WEATHER PROFILES
+
+Create two reusable Godot weather profiles.
+
+Use Godot Resources or an equivalent configurable system.
+
+Required names:
+
+- "Weather_Sunset.tres"
+- "Weather_Thunderstorm.tres"
+
+Create a reusable weather controller:
+
+"WeatherManager.gd"
+
+The weather manager must control:
+
+- Sky appearance
+- Sun position
+- Directional lighting
+- Ambient lighting
+- Environmental reflections
+- Cloud appearance
+- Wind direction
+- Wind intensity
+- Vegetation movement
+- Dust particles
+- Flying debris
+- Rainfall
+- Wet surfaces
+- Puddles
+- Lightning
+- Thunder
+- Fog
+- Smoke behavior
+- Environmental audio
+
+Each profile must be independently configurable.
+
+Switching weather must not require rebuilding or duplicating the map.
+
+---
+
+PHASE 3 — ENVIRONMENT 01: CINEMATIC GOLDEN SUNSET
+
+Create a realistic late-afternoon battlefield atmosphere.
+
+Sky
+
+Use a realistic procedural or HDRI-based sky compatible with Godot 4.
+
+The sky should contain:
+
+- Warm orange sunlight
+- Golden clouds
+- Soft reddish tones near the horizon
+- Cooler blue tones in the upper atmosphere
+- Realistic atmospheric haze
+- Natural-looking cloud formations
+- Gradual color transitions
+
+Avoid cartoon-style skies.
+
+Avoid unrealistic oversaturation.
+
+The sunset should resemble real-world golden-hour lighting.
+
+Sunlight
+
+Use DirectionalLight3D with realistic sunset positioning.
+
+The sun must produce:
+
+- Long shadows
+- Warm illumination
+- Natural building highlights
+- Realistic terrain lighting
+- Character illumination
+- Vehicle reflections
+- Subtle metallic highlights
+- Appropriate shadow softness
+
+The sunlight must illuminate the actual 3D environment.
+
+Do not fake the lighting by applying orange textures.
+
+Buildings, soldiers, vehicles, weapons, and surrounding objects must respond naturally to the sunset.
+
+Use physically reasonable lighting values and exposure.
+
+Wind
+
+Create a believable environmental wind system.
+
+Wind should affect:
+
+- Existing trees
+- Leaves
+- Grass where present
+- Loose paper
+- Cloth
+- Flags
+- Smoke
+- Dust
+- Lightweight debris
+
+Wind should vary naturally over time.
+
+Avoid constant mechanical movement.
+
+Implement:
+
+- Wind direction
+- Wind speed
+- Gust intensity
+- Gust frequency
+- Turbulence
+
+The movement should be subtle during normal conditions and stronger during occasional gusts.
+
+Flying paper and battlefield debris
+
+Add lightweight environmental objects that react to wind.
+
+Examples:
+
+- Loose paper
+- Small cardboard fragments
+- Dust
+- Dry leaves
+- Lightweight plastic debris
+- Small cloth scraps
+
+Use suitable particle systems or limited physics objects.
+
+Paper should tumble, rotate, drift, and occasionally settle.
+
+Dust should move close to the ground and follow the prevailing wind.
+
+Avoid excessive floating objects.
+
+Do not make the battlefield look like a tornado.
+
+Atmospheric effects
+
+Add:
+
+- Distant atmospheric haze
+- Subtle dust clouds
+- Warm volumetric lighting where supported
+- Environmental smoke
+- Wind-driven dust trails
+- Natural shadow movement from animated objects
+
+The result should feel like a real battlefield during sunset.
+
+---
+
+PHASE 4 — ENVIRONMENT 02: TROPICAL THUNDERSTORM
+
+Create a realistic heavy-rain battlefield environment.
+
+The atmosphere should resemble a powerful tropical storm.
+
+Storm sky
+
+Use:
+
+- Dark storm clouds
+- Layered cloud formations
+- Natural cloud movement
+- Heavy atmospheric coverage
+- Reduced sunlight
+- Cool gray-blue lighting
+- Distant storm illumination
+
+The sky must remain three-dimensional in appearance.
+
+Avoid a flat black sky.
+
+Rainfall
+
+Create a realistic rainfall system using Godot-compatible particles.
+
+Rain must:
+
+- Fall naturally
+- Respond visually to wind
+- Be visible around the player
+- Interact visually with the environment
+- Create ground splash effects
+- Create water ripples
+- Appear correctly in front of buildings
+- Avoid visibly passing through roofs
+
+Use optimized GPU particles.
+
+Rain intensity must be adjustable.
+
+Implement different particle density settings for performance.
+
+Wet ground
+
+The ground must visibly become wet during rain.
+
+Implement:
+
+- Darkened wet materials
+- Reduced roughness
+- Water accumulation
+- Puddles
+- Ripples
+- Surface reflections
+- Splash effects
+
+Water must appear in appropriate low-lying areas.
+
+Avoid covering the entire terrain with a perfectly flat reflective plane.
+
+Create puddle masks or appropriate water geometry.
+
+The player must be able to walk across wet terrain without unexpected collision problems.
+
+Wet buildings
+
+Rain must affect buildings and surrounding surfaces.
+
+Implement:
+
+- Wet concrete
+- Wet compound walls
+- Wet rooftops
+- Wet vehicles
+- Wet metal surfaces
+- Wet pathways
+
+Use shader parameters or material overrides to control wetness.
+
+Preserve the original PBR textures.
+
+Do not permanently replace dry materials with wet versions.
+
+The weather manager must be able to return surfaces to their dry state.
+
+Realistic reflections
+
+Use appropriate Godot 4 rendering features to create believable reflections.
+
+Wet surfaces should respond to:
+
+- Lightning
+- Nearby lights
+- Vehicle lights
+- Sky illumination
+- Surrounding structures
+
+Use screen-space reflections, reflection probes, and material-based reflections where supported by the selected renderer.
+
+Do not promise physically accurate reflections on hardware or renderers that cannot support them.
+
+Provide suitable fallbacks.
+
+---
+
+PHASE 5 — LIGHTNING SYSTEM
+
+Create a physically convincing lightning system.
+
+Lightning must not be merely a white image appearing in the sky.
+
+Implement:
+
+1. Distant lightning.
+2. Cloud-to-cloud lightning.
+3. Occasional cloud-to-ground lightning.
+4. Brief environmental illumination.
+5. Variable flash intensity.
+6. Multiple-flash lightning sequences.
+7. Realistic lightning timing.
+8. Corresponding thunder audio.
+
+Environmental illumination
+
+When lightning occurs, it must illuminate:
+
+- Buildings
+- Terrain
+- Wet ground
+- Puddles
+- Trees
+- Vehicles
+- Weapons
+- Player character
+- Enemy characters
+- Smoke
+- Nearby objects
+
+Use actual temporary lighting.
+
+Lightning should produce visible highlights and shadows where practical.
+
+The player should briefly see the surrounding environment illuminated.
+
+Avoid excessive brightness that completely washes out the screen.
+
+Use controlled exposure to prevent uncomfortable flashes.
+
+Lightning behavior
+
+Lightning must occur at irregular intervals.
+
+Do not trigger lightning at perfectly predictable times.
+
+Use configurable minimum and maximum intervals.
+
+Allow occasional multiple flashes.
+
+Different lightning events should vary in brightness, duration, and apparent distance.
+
+Use deterministic random seeds where necessary for reproducible gameplay testing.
+
+---
+
+PHASE 6 — THUNDER AUDIO
+
+Create realistic thunder audio behavior.
+
+Thunder should correspond to lightning events.
+
+Implement:
+
+- Distant thunder
+- Close thunder
+- Rolling thunder
+- Heavy thunderclaps
+- Storm ambience
+
+For distant lightning, thunder should arrive after a delay based on the simulated distance.
+
+For nearby lightning, thunder should occur sooner.
+
+Use spatial audio where appropriate.
+
+Use AudioStreamPlayer3D for localized thunder and suitable non-positional ambience for the general storm.
+
+Provide volume controls.
+
+Do not continuously repeat one identical thunder sound.
+
+Use multiple suitable audio variations.
+
+Only use assets with appropriate redistribution licenses.
+
+If audio assets cannot be downloaded, implement the system with clearly identified audio placeholders and report what is missing.
+
+---
+
+PHASE 7 — WIND-RESPONSIVE WARFARE EQUIPMENT
+
+Add realistic battlefield equipment to appropriate locations without overcrowding the map.
+
+Use original, legally reusable models.
+
+Examples:
+
+- Military tents
+- Communication equipment
+- Supply crates
+- Field barriers
+- Sandbag positions
+- Camouflage netting
+- Military flags
+- Temporary shelters
+- Radio antennas
+- Abandoned equipment
+- Damaged vehicles
+- Portable floodlights
+- Environmental smoke sources
+
+Not every object needs animation.
+
+Only objects that should physically respond to wind must move.
+
+Wind-responsive objects
+
+Animate:
+
+- Tent fabric
+- Flags
+- Loose camouflage netting
+- Lightweight cables
+- Loose paper
+- Hanging fabric
+- Smoke
+- Dust
+- Lightweight debris
+
+Use appropriate animation, shader deformation, or simplified physics.
+
+Rigid military equipment must remain stable unless intentionally interactive.
+
+Do not make heavy objects sway unnaturally.
+
+---
+
+PHASE 8 — SMOKE SYSTEM
+
+Create reusable battlefield smoke effects.
+
+Examples:
+
+- Smoke from damaged vehicles
+- Smoke from burning debris
+- Distant battlefield smoke
+- Dust and smoke near abandoned equipment
+- Light atmospheric smoke around selected structures
+
+Smoke must respond visually to wind.
+
+Implement:
+
+- Smoke emission intensity
+- Smoke color
+- Smoke density
+- Wind direction
+- Wind speed
+- Lifetime
+- Dissipation
+
+Use optimized GPU particles.
+
+Avoid excessive transparent particle overdraw.
+
+Smoke should look different under sunset and thunderstorm lighting.
+
+During sunset, smoke should receive warm lighting where supported.
+
+During thunderstorms, smoke should appear darker and react to lightning illumination where practical.
+
+Do not create constant heavy smoke that blocks the entire battlefield.
+
+---
+
+PHASE 9 — RAIN AND WIND INTERACTION
+
+During thunderstorms:
+
+- Wind must influence rainfall direction.
+- Strong gusts should produce slanted rain.
+- Trees should respond to storm winds.
+- Loose paper should move more aggressively.
+- Tent fabric should react to gusts.
+- Smoke should disperse according to wind.
+- Puddles should display rainfall ripples.
+
+Avoid synchronizing every animated object with the same repetitive movement.
+
+Use controlled variation.
+
+The storm should feel like a unified weather system rather than unrelated particle effects.
+
+---
+
+PHASE 10 — PLAYER AND CHARACTER LIGHTING
+
+Both weather environments must correctly illuminate characters.
+
+SUNSET:
+
+The player should receive warm directional lighting.
+
+Weapons should reflect the sunset according to their PBR materials.
+
+Character shadows should follow the sun direction.
+
+THUNDERSTORM:
+
+The player should receive cooler environmental lighting.
+
+Lightning should briefly illuminate the player.
+
+Wet character materials may show subtle rain effects where appropriate.
+
+Weapons and equipment should respond to nearby illumination.
+
+Do not modify or break the existing Mixamo skeleton, animations, rifle attachments, or movement scripts.
+
+Weather must not interfere with the character controller.
+
+---
+
+PHASE 11 — MATCH WEATHER SELECTION
+
+Create a simple weather-selection interface.
+
+Required options:
+
+1. SUNSET MATCH
+2. THUNDERSTORM MATCH
+
+Create a reusable scene or UI component named:
+
+"MatchWeatherSelector.tscn"
+
+When the player selects SUNSET MATCH:
+
+Load the existing map with Weather_Sunset active.
+
+When the player selects THUNDERSTORM MATCH:
+
+Load the same existing map with Weather_Thunderstorm active.
+
+Do not duplicate the entire environment unnecessarily.
+
+Both weather profiles must use the same map geometry.
+
+Implement a clean API such as:
+
+WeatherManager.set_weather("sunset")
+
+WeatherManager.set_weather("thunderstorm")
+
+Use actual Godot-compatible code.
+
+Do not assume these methods already exist.
+
+Create and connect them.
+
+The weather selection must persist when the match scene loads.
+
+The system must also support future expansion to:
+
+- Daytime
+- Nighttime
+- Fog
+- Light rain
+- Sandstorm
+
+Do not implement those additional modes now.
+
+Only make the architecture extensible.
+
+---
+
+PHASE 12 — SEPARATE WEATHER SYSTEMS
+
+Organize the project so the two weather conditions can be modified independently.
+
+Suggested structure:
+
+res://weather/
+
+WeatherManager.gd
+
+profiles/
+    Weather_Sunset.tres
+    Weather_Thunderstorm.tres
+
+scenes/
+    SunsetAtmosphere.tscn
+    ThunderstormAtmosphere.tscn
+
+effects/
+    Rain.tscn
+    Lightning.tscn
+    Dust.tscn
+    Smoke.tscn
+    WindDebris.tscn
+
+shaders/
+    WetSurface.gdshader
+    Puddle.gdshader
+    WindVegetation.gdshader
+
+audio/
+    Rain/
+    Thunder/
+    Wind/
+
+ui/
+    MatchWeatherSelector.tscn
+
+Use this structure where compatible with the existing project.
+
+Avoid unnecessary restructuring of unrelated game systems.
+
+---
+
+PHASE 13 — PERFORMANCE OPTIMIZATION
+
+This is a real-time third-person shooter.
+
+Weather effects must not destroy performance.
+
+Use:
+
+- GPU particles
+- Particle visibility ranges
+- Appropriate particle budgets
+- Efficient shaders
+- Reusable materials
+- Limited dynamic lights
+- Sensible shadow distances
+- Distance-based effect reduction
+- Quality presets
+
+Create three weather quality settings:
+
+LOW
+
+MEDIUM
+
+HIGH
+
+LOW:
+
+Reduced rain density, simplified reflections, minimal volumetric effects, reduced particle counts.
+
+MEDIUM:
+
+Balanced rainfall, moderate reflections, optimized lighting, moderate particle density.
+
+HIGH:
+
+Enhanced rain, detailed wet surfaces, improved reflections, higher-quality atmospheric effects.
+
+Do not enable every expensive effect by default.
+
+Use the existing renderer and check compatibility before selecting features.
+
+Do not automatically force the Forward+ renderer if the target hardware cannot support it.
+
+---
+
+PHASE 14 — LIGHTING VALIDATION
+
+Test both environments.
+
+SUNSET:
+
+Verify:
+
+- Sunlight illuminates the map.
+- Buildings receive realistic warm light.
+- Characters receive appropriate lighting.
+- Shadows are correctly positioned.
+- PBR materials respond naturally.
+- Wind effects function.
+- Dust and paper move.
+- The sky appears realistic.
+
+THUNDERSTORM:
+
+Verify:
+
+- Rain is visible.
+- Rain does not incorrectly pass through roofs.
+- Wet ground is visible.
+- Puddles reflect light where supported.
+- Lightning illuminates nearby objects.
+- Thunder audio works.
+- Storm winds affect relevant objects.
+- Smoke responds to wind.
+- Characters remain visible.
+- Performance remains acceptable.
+
+Do not claim successful testing without actually running the project.
+
+---
+
+PHASE 15 — FINAL DELIVERABLES
+
+Create and deliver:
+
+1. Updated Godot 4 project ZIP.
+
+2. Both independent weather profiles.
+
+3. Sunset atmosphere scene.
+
+4. Thunderstorm atmosphere scene.
+
+5. WeatherManager.gd.
+
+6. Working match weather selector.
+
+7. Rain, wind, smoke, dust, and lightning effects.
+
+8. Wet-surface and puddle shaders.
+
+9. Required weather audio resources.
+
+10. Newly added battlefield equipment assets.
+
+11. README explaining how to change weather profiles.
+
+12. Test report identifying completed, incomplete, and untested features.
+
+IMPORTANT:
+
+Do not export only a GLB and claim the complete weather system is included.
+
+GLB can contain geometry, materials, and certain animations, but the full Godot-specific weather system must be delivered through Godot scenes, shaders, scripts, particles, and audio resources.
+
+Preserve all existing game functionality.
+
+Do not replace my current map.
+
+Do not damage the current ground textures.
+
+Do not break character animations.
+
+Do not break weapon systems.
+
+Do not create missing-resource errors.
+
+Do not leave scripts disconnected.
+
+Do not claim that effects work unless they have been tested.
+
+FINAL GOAL:
+
+I want to open my Godot 4 project, press Play, select either Sunset Match or Thunderstorm Match, and enter the SAME battlefield with a completely different atmospheric experience.
+
+Sunset must feel warm, windy, dusty, cinematic, and alive.
+
+Thunderstorm must feel dark, wet, powerful, immersive, and physically convincing.
+
+Both must feature believable environmental lighting, atmospheric effects, responsive vegetation, battlefield smoke, and wind-affected objects.
+
+Build and integrate the actual systems.
+
+Do not merely describe how to implement them.
+
+Begin by inspecting the existing project, then implement the weather profiles without modifying unrelated gameplay systems.

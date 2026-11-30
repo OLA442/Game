@@ -1,0 +1,30 @@
+PBR textures in this map
+
+Photo-based maps are CC0 from Poly Haven (https://polyhaven.com/license).
+1K JPG: Diffuse, OpenGL normal (nor_gl), and ARM (R=AO, G=roughness, B=metallic).
+
+Assets:
+  wall_*.jpg  <=  beige_wall_002   https://polyhaven.com/a/beige_wall_002
+  plaster_*.jpg  <=  concrete_floor_worn_001   https://polyhaven.com/a/concrete_floor_worn_001
+  roof_*.jpg  <=  dirty_concrete   https://polyhaven.com/a/dirty_concrete
+  sand_*.jpg  <=  gravelly_sand   https://polyhaven.com/a/gravelly_sand
+  dirt_*.jpg  <=  brown_mud_dry   https://polyhaven.com/a/brown_mud_dry
+  grass_*.jpg  <=  withered_grass   https://polyhaven.com/a/withered_grass
+  corrugated_*.jpg  <=  corrugated_iron   https://polyhaven.com/a/corrugated_iron
+  corrugated_rust_*.jpg  <=  rusty_corrugated_iron   https://polyhaven.com/a/rusty_corrugated_iron
+  wood_*.jpg  <=  wood_planks_dirt   https://polyhaven.com/a/wood_planks_dirt
+
+door_*.jpg is a recolour of wood_planks_dirt (still CC0-derived).
+sand_diff.jpg is a brightness/hue grade of gravelly_sand so the yard reads as pale Sahel sand.
+dirt_diff.jpg is a slight grade of brown_mud_dry.
+
+Original (not from Poly Haven), authored for this map:
+  micro_*.jpg    orange-peel / flake used by paint, steel, chrome, plastic
+  rubber_*.jpg   tyre rubber
+  burnt_*.jpg    charred metal
+  sign_*.jpg     hazard chevrons
+  decal_atlas.png  unique stains, tracks, scorch, chips (alpha)
+
+Large surfaces also carry unique vertex-colour grime (not a tiled image)
+plus the decal atlas. Godot anti_tile.gdshader breaks remaining repeats
+without changing stored UV coordinates (1 metre = 1 UV unit).

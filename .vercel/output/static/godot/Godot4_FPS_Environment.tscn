@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://godot/Godot4_FPS_Environment.glb" id="1_glb"]
+[ext_resource type="Script" path="res://godot/compound_setup.gd" id="2_setup"]
+
+[node name="CompoundYard" type="Node3D"]
+
+[node name="Environment" parent="." instance=ExtResource("1_glb")]
+script = ExtResource("2_setup")

@@ -1,0 +1,225 @@
+PROJECT PHOENIX — MULTIPLAYER WEATHER SYSTEM
+
+CRITICAL UPDATE TO PREVIOUS INSTRUCTIONS
+
+My game is an ONLINE MULTIPLAYER military shooter.
+
+Players must NOT manually select their weather.
+
+Remove the previously requested player weather-selection interface.
+
+Instead, implement a fully automatic, server-authoritative weather-selection system.
+
+1. AUTOMATIC WEATHER SELECTION
+
+When a new multiplayer match is created, the authoritative game server must automatically select one of two weather environments:
+
+WEATHER 01: GOLDEN SUNSET
+
+- Golden-hour sunlight
+- Warm environmental reflections
+- Moderate wind
+- Blowing dust
+- Flying paper and lightweight debris
+- Animated vegetation
+- Battlefield smoke
+
+WEATHER 02: TROPICAL THUNDERSTORM
+
+- Dark storm clouds
+- Heavy rainfall
+- Wet ground and puddles
+- Lightning that illuminates the environment
+- Thunder audio
+- Strong winds
+- Animated vegetation
+- Wind-driven smoke and debris
+
+For the initial implementation, use a 50/50 probability.
+
+Make these probabilities configurable for future updates.
+
+Select the weather ONCE when the match is initialized.
+
+Do not select weather independently for each player.
+
+2. MULTIPLAYER SYNCHRONIZATION
+
+Every player connected to the same match must experience the same weather.
+
+Example:
+
+MATCH 001:
+Weather = Sunset
+
+All players in Match 001 experience Sunset.
+
+MATCH 002:
+Weather = Thunderstorm
+
+All players in Match 002 experience Thunderstorm.
+
+Different matches may have different weather conditions simultaneously.
+
+The server must determine the weather and replicate the selection to every connected client.
+
+Use Godot 4's multiplayer networking system or the project's existing multiplayer architecture.
+
+Do not create a separate networking system if one already exists.
+
+3. SERVER-AUTHORITATIVE WEATHER MANAGER
+
+Create:
+
+"MultiplayerWeatherManager.gd"
+
+The server must control:
+
+- Match weather selection
+- Weather profile identifier
+- Weather initialization time
+- Weather random seed
+- Lightning event timing
+- Gameplay-relevant visibility modifiers, if implemented
+
+Clients must not be allowed to change the authoritative weather state.
+
+Do not trust client-submitted weather selections.
+
+Use reliable synchronization for match initialization and important weather events.
+
+4. PLAYER JOINING AN EXISTING MATCH
+
+When a player joins a match already in progress:
+
+1. Connect to the authoritative match server.
+2. Receive the current weather profile.
+3. Receive the weather initialization timestamp.
+4. Receive the shared random seed.
+5. Initialize the correct weather environment.
+6. Synchronize ongoing weather effects.
+7. Begin gameplay only after required match state is initialized.
+
+Do not generate new weather for late-joining players.
+
+5. NETWORK OPTIMIZATION
+
+Do not transmit every raindrop, leaf, smoke particle, or piece of flying paper over the network.
+
+Instead:
+
+Synchronize the weather profile and important event parameters.
+
+Generate most cosmetic weather effects locally.
+
+Use deterministic parameters where appropriate.
+
+Synchronize gameplay-relevant lightning events so all players experience them at approximately the same match time.
+
+Use server timestamps to compensate for network delays.
+
+Keep particle simulation client-side unless a particular effect directly affects gameplay.
+
+6. LIGHTNING SYNCHRONIZATION
+
+During thunderstorms, the server must determine lightning events.
+
+Each event should include:
+
+- Event identifier
+- Match timestamp
+- Lightning location
+- Lightning intensity
+- Lightning duration
+- Lightning type
+- Random seed where necessary
+
+Clients should reproduce the same major lightning event.
+
+Lightning should illuminate buildings, players, vehicles, wet surfaces, and nearby objects.
+
+Thunder should play with an appropriate delay based on the simulated lightning distance.
+
+Do not send continuous lighting updates over the network.
+
+7. MULTIPLAYER FAIRNESS
+
+Weather must not give individual players an unfair advantage.
+
+All players in the same match must share the same authoritative weather profile.
+
+Gameplay-relevant weather effects must follow consistent server rules.
+
+Low graphics settings must not remove essential visibility restrictions that other players experience.
+
+Cosmetic rain density, reflections, particle counts, and volumetric effects may vary according to hardware.
+
+However, competitive gameplay conditions must remain consistent.
+
+Do not allow clients to disable authoritative gameplay effects through graphics settings.
+
+8. MATCH LIFECYCLE
+
+Implement the following sequence:
+
+MATCH CREATED
+↓
+SERVER SELECTS WEATHER
+↓
+SERVER STORES WEATHER STATE
+↓
+PLAYERS CONNECT
+↓
+SERVER SENDS WEATHER PROFILE
+↓
+CLIENTS LOAD THE SAME MAP
+↓
+CLIENTS APPLY WEATHER EFFECTS
+↓
+MATCH STARTS
+↓
+WEATHER REMAINS CONSISTENT
+↓
+MATCH ENDS
+↓
+NEXT MATCH GETS A NEW WEATHER SELECTION
+
+Weather must remain stable throughout the match for now.
+
+Do not automatically switch between Sunset and Thunderstorm during active gameplay.
+
+9. TESTING REQUIREMENTS
+
+Test with at least two multiplayer clients.
+
+Verify:
+
+- Both clients receive the same weather.
+- Weather is selected only by the server.
+- Late-joining players receive the correct weather.
+- Lightning events remain synchronized.
+- Clients cannot override the authoritative weather.
+- Different matches can use different weather profiles.
+- Weather does not break player movement or combat.
+- Rain particles do not consume excessive network bandwidth.
+- The system works with existing multiplayer scripts.
+
+Do not claim multiplayer synchronization is working unless it has been tested with multiple connected clients.
+
+10. FINAL REQUIREMENT
+
+Preserve all previously requested cinematic weather features.
+
+The only major change is:
+
+WEATHER IS AUTOMATICALLY SELECTED BY THE MULTIPLAYER MATCH SERVER, NOT BY INDIVIDUAL PLAYERS.
+
+Create the necessary Godot 4 scripts, scenes, weather resources, and network synchronization.
+
+Integrate them into the existing multiplayer architecture.
+
+Do not provide pseudocode as the final implementation.
+
+Do not break existing gameplay systems.
+
+Deliver a working, testable multiplayer weather system.

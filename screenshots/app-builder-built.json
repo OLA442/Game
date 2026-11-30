@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Compound Yard",
+      "hasCanvas": false,
+      "bodyTextLen": 3996,
+      "bodyTextHash": "25e99c31a3f10abd862a19fb549b12b089c6da5635c0a681be50bb1c53da98ac",
+      "bodyTextPrefix": "GODOT 4 FPS Compound Yard Gameplay-ready greybox. Real interiors",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Compound Yard",
+      "hasCanvas": false,
+      "bodyTextLen": 3976,
+      "bodyTextHash": "fba9a803df4253d816a58cc08c1a89d8f9751031c85576b5fc272419521f0c9d",
+      "bodyTextPrefix": "GODOT 4 FPS Compound Yard Gameplay-ready greybox. Real interiors",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}

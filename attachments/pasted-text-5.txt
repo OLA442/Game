@@ -1,0 +1,822 @@
+PROJECT PHOENIX — COMPLETE WORLD ENVIRONMENT UPGRADE, ASSET INTEGRATION AND TECHNICAL AUDIT
+
+ROLE
+
+Act as the lead AAA game environment artist, senior Godot 4 technical artist, 3D environment developer, character integration specialist and quality assurance engineer.
+
+You are working on my existing Project Phoenix multiplayer military shooter.
+
+Your task is to significantly upgrade the existing game world using the newly supplied 3D resources, HDRIs, water assets, vegetation, rocks and materials.
+
+This is not a request to create a new unrelated map.
+
+You must inspect the existing project, understand what has already been built, identify what is unfinished or defective, improve the existing work and verify that the complete project still functions.
+
+The target is a realistic, cinematic military shooter environment that runs on Android, including Snapdragon 732G / Adreno 618 devices.
+
+The objective is to make the existing Project Phoenix world look and function like a professionally developed military game, without destroying its existing working systems.
+
+1. FIRST: COMPLETE PROJECT AUDIT
+
+Before modifying anything, inspect the entire existing Godot project.
+
+Do not immediately start creating new assets.
+
+Inspect:
+
+- Main project configuration.
+- Main game scene.
+- World environment.
+- Existing island map.
+- Terrain and ground.
+- Buildings and structures.
+- Roads and pathways.
+- Existing water.
+- Existing vegetation.
+- Rocks and mountains.
+- Character models.
+- Character skeletons.
+- Character animations.
+- Player controllers.
+- Camera systems.
+- Lighting.
+- Materials.
+- Textures.
+- Shaders.
+- Collision geometry.
+- Navigation systems.
+- Multiplayer dependencies.
+- Scene references.
+- Resource paths.
+- Android rendering settings.
+- Existing scripts and signals.
+
+Find and document:
+
+1. Missing resources.
+2. Broken scene references.
+3. Invalid node paths.
+4. Script errors.
+5. Shader errors.
+6. Missing textures.
+7. Incorrect material assignments.
+8. Duplicate assets.
+9. Unused assets.
+10. Unnecessary objects.
+11. Incorrect collisions.
+12. Poorly optimized geometry.
+13. Broken animations.
+14. Incorrect character positioning.
+15. Incorrect world scale.
+16. Lighting problems.
+17. Water rendering problems.
+18. Terrain and map boundary problems.
+19. Objects intersecting or floating.
+20. Any other defects affecting visual quality or gameplay.
+
+Create an audit report before making major changes.
+
+Classify findings as:
+
+- Critical.
+- High priority.
+- Medium priority.
+- Cosmetic.
+- Unnecessary or redundant.
+
+Do not claim a defect exists without inspecting it.
+
+2. BACKUP AND PROJECT PRESERVATION
+
+Before changing existing files:
+
+- Create a complete backup or version-control checkpoint.
+- Preserve the original map.
+- Preserve the original character assets.
+- Preserve existing working scripts.
+- Preserve existing multiplayer systems.
+- Preserve existing weapon systems.
+- Preserve existing UI and authentication.
+- Preserve existing working animations.
+
+Do not delete an existing asset until you have verified that nothing depends on it.
+
+If you identify an unnecessary asset, explain why it is unnecessary and check all references before removing it.
+
+If an existing feature works, improve it rather than replacing it without a technical reason.
+
+Do not modify unrelated projects or external Supabase configurations.
+
+3. USE THE SUPPLIED ASSET LIBRARY
+
+The following assets are available in the Map Level resource directory.
+
+Inspect their contents and integrate them appropriately.
+
+HDRI environment maps
+
+- kiara_1_dawn_2k.hdr
+- overcast_soil_puresky_2k.hdr
+- the_sky_is_on_fire_2k.hdr
+
+Use these to improve environmental lighting, reflections and atmosphere.
+
+Do not simply load an HDRI and assume the world is finished.
+
+Create properly configured Godot WorldEnvironment resources.
+
+Test the lighting against:
+
+- Buildings.
+- Roads.
+- Vegetation.
+- Water.
+- Vehicle materials.
+- Character skin and clothing.
+- Metal surfaces.
+- Shadows.
+
+The three HDRIs represent different environmental moods.
+
+Use the most appropriate one for the active weather configuration, and preserve the ability to switch environmental conditions.
+
+Avoid excessively bright, washed-out or artificially orange lighting.
+
+Water assets
+
+- ocean.glb
+- ocean_scene.blend
+
+Inspect both files.
+
+Determine whether they contain useful water geometry, shaders, animation or other reusable components.
+
+Do not blindly import both if they duplicate the same geometry.
+
+Use the best suitable components to improve the existing water system.
+
+The water must fit the established Project Phoenix island design.
+
+Rocks and terrain
+
+- mountainside_1k.gltf.zip
+- rock_09_1k.gltf.zip
+- rock_face_02_1k.gltf.zip
+- boulder_01_1k.gltf.zip
+- stone_01_1k.zip
+
+Inspect and extract the models.
+
+Use them to create more realistic:
+
+- Hillsides.
+- Rocky terrain.
+- Riverbanks.
+- Cliffs.
+- Exposed stone.
+- Roadside rock formations.
+- Terrain transitions.
+- Natural cover.
+
+Do not scatter rocks randomly.
+
+Every object must have a sensible position, scale and relationship with the surrounding terrain.
+
+Vegetation
+
+- quiver_tree_01_1k.gltf.zip
+- pachira_aquatica_01_1k.gltf.zip
+
+Use these to improve the existing vegetation system.
+
+Trees should have:
+
+- Correct scale.
+- Proper ground contact.
+- Natural placement.
+- Appropriate density.
+- Consistent lighting.
+- Suitable LODs.
+- Efficient rendering.
+
+Avoid repetitive patterns where the same tree appears at identical intervals.
+
+Use variation in rotation, scale and distribution where appropriate.
+
+Surface materials
+
+- blue_metal_plate_1k.zip
+- concrete_floor_01_1k.zip
+
+Inspect their contents and identify all available texture maps.
+
+Apply them to appropriate objects.
+
+Do not apply a material to an unrelated surface simply because it is available.
+
+Use proper PBR material configuration.
+
+Check roughness, metallic values, normal strength, UV scale and texture tiling.
+
+4. THE WORLD MUST REMAIN ONE LARGE ISLAND SURROUNDED BY WATER
+
+This is a fundamental design requirement.
+
+The entire battlefield must exist on one large island.
+
+The island must be surrounded by a vast, continuous river that visually extends toward the horizon in every direction.
+
+There must be:
+
+- No nearby mainland.
+- No interconnected mainland districts.
+- No visible map edge.
+- No obvious rectangular water boundary.
+- No sudden terrain termination.
+- No disconnected water patches.
+
+The island should contain:
+
+- Military compounds.
+- Buildings.
+- Roads.
+- Hills.
+- Forested areas.
+- Open combat zones.
+- Industrial structures.
+- Military installations.
+- Natural terrain.
+- Shoreline formations.
+
+The water should surround the island completely.
+
+Players must be able to swim away from the shoreline and return.
+
+Preserve the existing swimming implementation if it works.
+
+Improve it if it is broken.
+
+The water must support:
+
+- Continuous surface animation.
+- Moving normal maps.
+- Realistic reflections.
+- Depth-based colour.
+- Shoreline foam.
+- Wind interaction.
+- Rain interaction.
+- Appropriate wave movement.
+- Underwater visual treatment.
+- Surface-to-underwater transitions.
+
+Use a technically controlled water world rather than attempting to simulate an infinitely large physical ocean.
+
+The horizon should appear endless through appropriate geometry, atmosphere and rendering.
+
+Do not introduce an obvious invisible wall near the shoreline.
+
+5. WATER QUALITY AND REALISM
+
+The current water system must be inspected carefully.
+
+Create a visually convincing water surface suitable for a military shooter.
+
+Required visual features:
+
+- Animated water movement.
+- Multiple moving wave patterns.
+- Realistic reflection response.
+- Depth-dependent colour.
+- Shoreline interaction.
+- Foam near rocks and shallow areas.
+- Wind-dependent surface movement.
+- Rain ripples.
+- Lightning reflections during storms.
+- Appropriate underwater colour and visibility.
+
+Do not use a static blue plane.
+
+Do not use a flat, opaque blue material and call it realistic water.
+
+The water should react visually to environmental conditions.
+
+However, performance matters.
+
+Create appropriate Low, Medium and High water settings.
+
+Use optimized shaders, controlled reflection quality and efficient geometry.
+
+Do not use unnecessarily expensive real-time reflection techniques across the entire water surface.
+
+6. COMPLETE TERRAIN AND ENVIRONMENT UPGRADE
+
+Inspect the whole island.
+
+Identify places that look unfinished, repetitive, artificial or empty.
+
+Improve:
+
+- Terrain transitions.
+- Ground materials.
+- Hills.
+- Rocks.
+- Cliffs.
+- Roads.
+- Roadside details.
+- Buildings.
+- Building interiors.
+- Roofs.
+- Walls.
+- Ground contact.
+- Vegetation.
+- Shorelines.
+- Military compounds.
+
+Use different surface materials for different environments.
+
+Examples:
+
+- Dry soil.
+- Mud.
+- Gravel.
+- Rocky ground.
+- Concrete.
+- Asphalt.
+- Worn road surfaces.
+- Grass and vegetation.
+- Building plaster.
+- Weathered metal.
+
+Avoid one texture covering the entire world.
+
+Avoid obvious repeated texture grids.
+
+Use appropriate decals, material variation, blending and surface detail.
+
+Every building must have believable proportions and correct structural relationships.
+
+Doors, windows and entrances must be functional openings where the gameplay requires them, not painted images.
+
+Check the interior and exterior geometry of buildings.
+
+Remove floating objects, disconnected surfaces and unnecessary geometry.
+
+7. LIGHTING AND WEATHER
+
+The environment must support the existing weather direction.
+
+Preserve the two main weather conditions:
+
+Golden sunset
+
+- Warm natural sunlight.
+- Long realistic shadows.
+- Appropriate atmospheric haze.
+- Natural sky colours.
+- Dust.
+- Wind.
+- Reflections on water.
+- Suitable interior lighting.
+
+Tropical thunderstorm
+
+- Overcast sky.
+- Rain.
+- Wet surfaces.
+- Darker atmosphere.
+- Lightning.
+- Thunder.
+- Water reflections.
+- Rain interaction with roads and water.
+- Wind movement in vegetation.
+
+Use the supplied HDRIs as appropriate environmental lighting sources.
+
+Do not allow the HDRI to replace all other lighting considerations.
+
+Maintain consistent lighting across the map.
+
+Avoid excessive ambient brightness, black interiors, blown-out skies and unnatural material colours.
+
+Weather must remain synchronized through the existing multiplayer architecture.
+
+Do not independently change gameplay-relevant weather state on each client.
+
+8. CHARACTER AND SOLDIER SYSTEM AUDIT
+
+Inspect the existing player character carefully.
+
+The soldier is a central part of Project Phoenix.
+
+Do not replace the character merely to make it look different.
+
+Inspect:
+
+- Model geometry.
+- Face.
+- Eyes.
+- Mouth.
+- Teeth.
+- Skin material.
+- Clothing.
+- Military uniform.
+- Boots.
+- Gloves.
+- Equipment.
+- Skeleton.
+- Bone hierarchy.
+- Animation library.
+- Animation transitions.
+- Root motion.
+- Movement controller.
+- Camera attachment.
+- Collision capsule.
+- Ground alignment.
+
+Check for:
+
+- Eyes closing unintentionally.
+- Strange facial expressions.
+- Exposed or excessively bright teeth.
+- Distorted facial geometry.
+- Incorrect facial materials.
+- Floating feet.
+- Incorrect posture.
+- Broken joints.
+- Twisted limbs.
+- Animation clipping.
+- Character sliding.
+- Feet passing through the ground.
+- Incorrect weapon positioning.
+- Weapons passing through the body.
+- Camera clipping.
+- Incorrect character scale.
+
+The soldier must have a serious, disciplined military appearance.
+
+Use an upright military stance when idle.
+
+Eyes should be naturally open.
+
+The mouth should remain naturally closed unless an appropriate facial animation requires otherwise.
+
+Do not create a smiling promotional pose.
+
+Maintain realistic proportions and facial appearance.
+
+If a character model has fundamental problems, identify the actual cause before attempting corrections.
+
+Preserve the supplied character identity and compatible existing animation assets.
+
+9. CHARACTER ANIMATION AUDIT
+
+Inspect every existing animation.
+
+Check:
+
+- Idle.
+- Walking.
+- Running.
+- Sprinting.
+- Strafing.
+- Backward movement.
+- Aiming.
+- Firing.
+- Reloading.
+- Jumping.
+- Turning.
+- Hit reactions.
+
+Check whether the animations are correctly mapped to the character skeleton.
+
+Correct:
+
+- Incorrect bone mapping.
+- Incorrect animation scale.
+- Incorrect root motion.
+- Foot sliding.
+- Unnatural transitions.
+- Animation interruptions.
+- Broken blending.
+- Incorrect weapon attachment.
+
+Ensure the animation controller transitions correctly between states.
+
+Do not create an animation state that looks correct in isolation but breaks during actual gameplay.
+
+10. PLAYER MOVEMENT AND CAMERA AUDIT
+
+Inspect the actual player controller.
+
+Test:
+
+- Standing.
+- Walking.
+- Running.
+- Sprinting.
+- Jumping.
+- Landing.
+- Turning.
+- Strafing.
+- Aiming.
+- Shooting.
+- Reloading.
+- Swimming if implemented.
+
+Check:
+
+- Movement speed.
+- Acceleration.
+- Deceleration.
+- Gravity.
+- Collision.
+- Ground detection.
+- Camera sensitivity.
+- Camera positioning.
+- Camera clipping.
+- Camera smoothing.
+
+The player must remain grounded correctly.
+
+The camera must not enter walls or terrain unnecessarily.
+
+Movement must feel responsive on touchscreen devices.
+
+Do not alter established gameplay behaviour without documenting the reason.
+
+11. MAP ORGANIZATION AND WORLD STRUCTURE
+
+Reorganize the world so that it is technically clean and easy to maintain.
+
+Use logical scene organization.
+
+Separate:
+
+- Terrain.
+- Water.
+- Buildings.
+- Vegetation.
+- Rocks.
+- Roads.
+- Props.
+- Lighting.
+- Weather.
+- Gameplay objects.
+- Collision objects.
+- Navigation objects.
+
+Use sensible node names.
+
+Remove unused duplicate nodes after checking references.
+
+Ensure all important objects are grouped and named consistently.
+
+Use modular scenes where appropriate.
+
+Do not create thousands of unnecessary independent nodes when instancing or batching is more efficient.
+
+Check all scene dependencies and resource paths.
+
+12. COLLISION, NAVIGATION AND GAMEPLAY INTEGRITY
+
+Inspect collision geometry.
+
+Check:
+
+- Terrain collision.
+- Building collision.
+- Road collision.
+- Rock collision.
+- Water boundaries.
+- Shoreline collision.
+- Doors and entrances.
+- Stairs.
+- Slopes.
+- Player collision.
+- Vehicle collision.
+
+Players must not:
+
+- Fall through the ground.
+- Walk through solid walls.
+- Become stuck inside buildings.
+- Float above the terrain.
+- Get trapped between decorative objects.
+
+Vehicles must not:
+
+- Pass through solid terrain.
+- Fall through roads.
+- Get stuck in invisible collision shapes.
+- Collide with unnecessarily large decorative collision meshes.
+
+Check navigation only where the existing game requires it.
+
+Do not introduce navigation systems that the current gameplay does not use.
+
+13. ANDROID PERFORMANCE
+
+The primary target is Snapdragon 732G with Adreno 618.
+
+The world must be optimized for mobile.
+
+Implement or improve:
+
+- LODs.
+- Frustum culling.
+- Occlusion culling where useful.
+- Efficient draw calls.
+- Texture compression.
+- Efficient materials.
+- Baked lighting where appropriate.
+- Shadow distance controls.
+- Vegetation density controls.
+- Efficient water rendering.
+- Simplified collision geometry.
+- Instancing.
+- Resource reuse.
+
+Provide Low, Medium and High graphics settings.
+
+Do not sacrifice important gameplay visibility.
+
+Do not assume that every high-quality PC asset can be used at full detail on mobile.
+
+Preserve the visual quality of nearby objects while reducing distant detail.
+
+Measure actual performance where hardware is available.
+
+Do not invent benchmark results.
+
+14. GODOT PROJECT VALIDATION
+
+After changes, validate the project.
+
+Check:
+
+- Godot project opens.
+- All required scenes load.
+- All resources import.
+- No missing textures.
+- No missing scripts.
+- No invalid node paths.
+- No shader compilation errors.
+- No animation errors.
+- No broken signals.
+- No missing dependencies.
+- No unexpected parser errors.
+- No broken project startup.
+- No obvious rendering failures.
+
+Run the available Godot headless editor/import checks and runtime tests.
+
+If you cannot execute a test, mark it as not tested.
+
+Do not claim that the project is error-free merely because the editor opens.
+
+15. VISUAL QUALITY CONTROL
+
+Inspect the map from multiple camera positions.
+
+At minimum, review:
+
+1. Aerial view.
+2. Ground-level view.
+3. Shoreline view.
+4. Water horizon view.
+5. Military compound.
+6. Building interiors.
+7. Road network.
+8. Hillside terrain.
+9. Forested area.
+10. Sunset lighting.
+11. Thunderstorm lighting.
+12. Character close-up.
+13. Character running.
+14. Character aiming.
+15. Character swimming.
+
+Look for:
+
+- Floating objects.
+- Repeated textures.
+- Visible seams.
+- Poor UV mapping.
+- Incorrect shadows.
+- Overly bright materials.
+- Dark or broken interiors.
+- Missing geometry.
+- Unnatural terrain.
+- Incorrect scale.
+- Obvious placeholder assets.
+- Poorly positioned vegetation.
+- Unconvincing water.
+
+Correct defects rather than merely documenting them.
+
+16. DEVELOPMENT EXECUTION ORDER
+
+Work in this sequence.
+
+Phase 1 — Audit and backup
+
+Inspect the complete project and prepare the audit report.
+
+Phase 2 — Resource inspection
+
+Extract and inspect every supplied resource.
+
+Identify which assets should be used, improved, replaced or excluded.
+
+Phase 3 — Environment and water upgrade
+
+Improve the island, terrain, rocks, vegetation, shoreline, water and HDRI lighting.
+
+Phase 4 — Character and animation correction
+
+Fix the soldier model, rig, animation transitions, movement and camera problems.
+
+Phase 5 — World organization
+
+Clean the scene hierarchy, resources, materials, collision and dependencies.
+
+Phase 6 — Optimization
+
+Improve Android performance without removing important visual detail.
+
+Phase 7 — Full validation
+
+Test the map, character, animations, rendering, collisions, scene loading and project startup.
+
+Do not skip stages.
+
+17. DELIVERABLES
+
+Provide:
+
+1. Updated Godot project.
+2. Updated world scenes.
+3. Updated terrain and environment resources.
+4. Updated water system.
+5. Updated HDRI and lighting configuration.
+6. Updated vegetation and rock placement.
+7. Updated character and animation systems where corrections were required.
+8. Cleaned scene hierarchy.
+9. Updated materials and shaders.
+10. Android graphics settings.
+11. Audit report.
+12. Fixed issues report.
+13. Unresolved issues report.
+14. Performance report.
+15. Asset usage manifest.
+16. Updated DEVELOPMENT_PROGRESS.json.
+17. Updated CONTINUE_DEVELOPMENT.md.
+
+Keep source assets and original resources organized.
+
+Create a clear record of every major modification.
+
+Do not provide screenshots instead of the actual project.
+
+Do not silently leave important defects unresolved.
+
+18. STRICT RULES
+
+- Do not rebuild the entire game from scratch.
+- Do not destroy the existing island layout.
+- Do not remove the surrounding river concept.
+- Do not replace working character systems unnecessarily.
+- Do not delete assets without dependency checks.
+- Do not break multiplayer.
+- Do not replace actual gameplay with visual mockups.
+- Do not use unoptimized assets everywhere.
+- Do not introduce unsupported shaders.
+- Do not invent test results.
+- Do not claim completion when major work remains.
+- Do not change unrelated game systems without justification.
+
+If you encounter a defect that requires changing an existing gameplay system, explain the problem and propose the smallest safe correction.
+
+FINAL ACCEPTANCE STANDARD
+
+I want Project Phoenix to have a visually convincing, coherent and technically reliable military battlefield.
+
+The island must look natural.
+
+The river must feel vast and continuous.
+
+The water must move realistically.
+
+The sky and lighting must create convincing atmosphere.
+
+The buildings must look physically believable.
+
+The terrain must not look artificially assembled.
+
+The soldier must look disciplined, correctly animated and properly integrated into the world.
+
+The entire project must be clean, organized and tested.
+
+Do not optimize for screenshots alone. Optimize for the actual playable game.
+
+Your final responsibility is to deliver an improved, working Godot project that another coding agent can continue developing without having to repair avoidable mistakes introduced during your upgrade.

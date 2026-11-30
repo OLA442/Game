@@ -1,0 +1,31 @@
+GAME
+│
+├── MainMenu
+│   └── MatchSelection
+│       ├── Sunset Match
+│       └── Thunderstorm Match
+│
+├── Battlefield.glb
+│   ├── Buildings
+│   ├── Roads
+│   ├── Terrain
+│   ├── Trees
+│   ├── Vehicles
+│   └── Equipment
+│
+└── WeatherManager
+    ├── Sunset
+    │   ├── Golden Sky
+    │   ├── Warm Sunlight
+    │   ├── Wind
+    │   ├── Dust
+    │   └── Flying Debris
+    │
+    └── Thunderstorm
+        ├── Storm Sky
+        ├── Rain
+        ├── Wet Surfaces
+        ├── Puddles
+        ├── Lightning
+        ├── Thunder
+        └── Strong Wind

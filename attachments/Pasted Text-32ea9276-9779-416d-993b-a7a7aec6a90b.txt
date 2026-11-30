@@ -1,0 +1,403 @@
+Rebuild and re-export the attached 3D map as a Godot 4 FPS-ready GLB environment. Preserve the original map's overall architectural layout, proportions, building placement, roads/pathways, courtyards, and spatial relationships, but correct the geometry according to the specifications below.
+
+This is a gameplay-ready architectural environment, NOT a decorative visualization. The exported GLB must contain clean, editable, logically separated mesh objects that can be textured, collided with, and animated individually inside Godot 4.
+
+1. REMOVE ALL VEGETATION AND DECORATIVE PROPS
+
+Completely remove:
+
+- All 3D trees
+- Bushes
+- Grass clumps
+- Decorative plants
+- Potted plants
+- Decorative vegetation
+- Tree trunks
+- Tree branches
+- Foliage cards
+- Any vegetation used only for visual decoration
+
+Do NOT replace them with alternative vegetation.
+
+The final environment must contain clean terrain, buildings, walls, roofs, floors, doors, windows, and architectural geometry only.
+
+Do not add unnecessary furniture, vehicles, street props, rocks, barrels, crates, or decorative objects unless they are essential parts of the original architectural layout.
+
+2. BUILDINGS MUST HAVE REAL OPEN INTERIORS
+
+Every building must be modeled as an actual accessible structure rather than a solid block.
+
+Doorways
+
+Every doorway must be a true geometric opening through the entire wall thickness.
+
+Do NOT create:
+
+- Fake black door textures
+- Flat doorway decals
+- Solid walls with door-shaped textures
+- Walls covering the doorway opening
+- Invisible geometry blocking the doorway
+
+The player must be physically able to walk through each doorway.
+
+The doorway should look like:
+
+WALL → OPEN EMPTY SPACE → INTERIOR ROOM
+
+The opening must continue completely through the wall thickness.
+
+Windows
+
+Every window must also be a true open cutout through the wall.
+
+Do NOT model windows as black planes or textures.
+
+The wall geometry must actually be removed where the window opening exists.
+
+The opening should allow visibility and, where appropriate, physical access through the wall.
+
+Interior rooms
+
+Create actual interior architecture.
+
+Buildings should contain:
+
+- Interior floor areas
+- Interior wall dividers
+- Separate rooms
+- Hallways where appropriate
+- Room-to-room doorways
+- Interior wall thickness
+- Actual ceiling/roof geometry where appropriate
+
+Do NOT create buildings as hollow boxes with a completely empty interior.
+
+The interior walls must define recognizable rooms according to the original building layout.
+
+3. FPS PLAYER ACCESSIBILITY
+
+The environment must be designed for a normal first-person character in Godot 4.
+
+Assume a humanoid FPS character approximately:
+
+- 1.8–2.0 m tall
+- 0.5–0.7 m wide
+
+All primary entrances, corridors, and intended doorways must provide enough clearance for the player to physically pass through.
+
+Avoid accidentally creating:
+
+- Blocked entrances
+- Extremely narrow corridors
+- Floating floors
+- Walls intersecting doorways
+- Overlapping geometry blocking movement
+- Sealed rooms that are intended to be accessible
+
+The architectural geometry should be suitable for generating Godot 4 collision shapes from the exported meshes.
+
+4. REQUIRED SEPARATE MESH OBJECTS
+
+DO NOT combine the entire environment into one mesh.
+
+Create separate named mesh objects/groups exactly according to their function.
+
+Required objects:
+
+Mesh_Ground
+
+Contains:
+
+- Grass terrain
+- Dirt
+- Ground surfaces
+- Roads/pathways
+- Outdoor walkable terrain
+
+Do NOT include buildings, walls, roofs, doors, windows, trees, or props.
+
+The ground UVs must use approximately 1 meter = 1 UV texture scale so that PBR ground textures maintain realistic physical scale.
+
+Avoid excessive stretching.
+
+Mesh_Walls_Outer
+
+Contains only the compound/perimeter walls surrounding the environment.
+
+Keep the entire outer wall system separate from the buildings.
+
+Mesh_Walls_Inner
+
+Contains:
+
+- Building exterior walls
+- Building interior walls
+- Room dividers
+- Hallway walls
+- Architectural wall sections
+
+Do not merge doors into these wall meshes.
+
+Do not merge movable door panels into the walls.
+
+Mesh_Roofs
+
+Contains all:
+
+- Corrugated roofs
+- Flat roofs
+- Roof slabs
+- Roof structures that are part of the architectural shell
+
+Keep roofs separate from walls and floors.
+
+Mesh_Floors_Interior
+
+Contains the interior floors of buildings.
+
+Keep interior floors separate from walls and roofs so different PBR materials can be assigned in Godot.
+
+5. DOOR MESH SEPARATION
+
+All actual movable door panels must remain separate mesh objects.
+
+At minimum, preserve these names where they exist:
+
+- Door_South_01
+- Door_Main_Gate
+
+If there are additional doors, name them systematically:
+
+- Door_01
+- Door_02
+- Door_03
+- etc.
+
+Each movable door must be its own mesh.
+
+Door pivots are critical
+
+Place each door's origin/pivot exactly on its real hinge axis.
+
+For a normal hinged door:
+
+- Pivot = hinge position
+- Door mesh extends away from the pivot
+- Rotation should occur naturally around the hinge
+
+Do NOT place the pivot at the center of the door.
+
+Do NOT apply the door rotation destructively to the mesh.
+
+The GLB must preserve the correct transform/origin so the door can be rotated from Godot using code.
+
+Example Godot usage should be possible:
+
+door.rotation.y = angle
+
+without requiring geometry correction.
+
+6. GATES
+
+Large gates must also be separated from the surrounding wall.
+
+For example:
+
+Door_Main_Gate
+
+must be independent from:
+
+Mesh_Walls_Outer
+
+The gate must have a correctly positioned pivot at its hinge/rotation axis.
+
+If the gate consists of two independently moving panels, separate them into:
+
+- Door_Main_Gate_Left
+- Door_Main_Gate_Right
+
+with each pivot positioned correctly.
+
+7. CLEAN TOPOLOGY AND GAME-READY GEOMETRY
+
+Use clean, watertight architectural geometry wherever practical.
+
+Avoid:
+
+- Random floating polygons
+- Duplicate overlapping surfaces
+- Unnecessary internal faces
+- Extremely dense subdivision
+- Broken normals
+- Non-manifold doorway geometry
+- Z-fighting surfaces
+- Coplanar duplicate walls
+- Accidental geometry intersections
+
+Wall thickness should be physically modeled rather than represented as infinitely thin planes.
+
+Door and window cutouts must remain genuine openings after export.
+
+8. PBR MATERIAL PREPARATION
+
+The purpose of separating the meshes is to allow independent PBR materials in Godot 4.
+
+Do not bake the entire environment into one material.
+
+Keep geometry organized so I can assign separate materials such as:
+
+- Ground_Dirt
+- Ground_Grass
+- Concrete_Wall
+- Interior_Wall
+- Roof_Metal
+- Floor_Tile
+- Door_Wood
+- Gate_Metal
+
+Material assignment should be clean and predictable.
+
+Do not embed unnecessary decorative textures into the geometry.
+
+Prioritize clean UVs suitable for later PBR texturing.
+
+9. UV REQUIREMENTS
+
+Use appropriate UV mapping for each mesh category.
+
+Ground:
+
+1 meter = approximately 1 UV texture scale
+
+Walls:
+
+Use consistent real-world texture scale along wall surfaces.
+
+Roofs:
+
+Use realistic corrugated/metal texture scaling.
+
+Interior floors:
+
+Use consistent tile-sized texture scaling.
+
+Avoid stretching textures around corners, doorways, and architectural details.
+
+10. GLB NODE ORGANIZATION
+
+The exported GLB should have a clean hierarchy similar to:
+
+Environment
+├── Mesh_Ground
+├── Mesh_Walls_Outer
+├── Mesh_Walls_Inner
+├── Mesh_Roofs
+├── Mesh_Floors_Interior
+├── Door_South_01
+├── Door_Main_Gate
+├── Door_01
+├── Door_02
+├── Door_03
+└── ...
+
+Additional architectural meshes may be added when necessary, but do not merge unrelated categories together.
+
+The names must remain intact after GLB export.
+
+11. DO NOT ADD VEGETATION
+
+This requirement is absolute.
+
+The final exported GLB must contain:
+
+ZERO trees.
+ZERO bushes.
+ZERO decorative plants.
+ZERO foliage.
+
+Keep the ground completely clean.
+
+12. PRESERVE THE ORIGINAL MAP DESIGN
+
+Do not redesign the entire map.
+
+Preserve the original:
+
+- Building positions
+- Compound layout
+- Roads
+- Pathways
+- Courtyards
+- Wall placement
+- Overall architectural proportions
+- Major entrances
+- Building relationships
+
+Only modify the geometry where necessary to satisfy the requirements above.
+
+13. GODOT 4 COMPATIBILITY
+
+The final GLB must import cleanly into Godot 4.
+
+Ensure:
+
+- Correct object names
+- Correct transforms
+- Correct door pivots
+- Correct mesh separation
+- Correct normals
+- Correct UVs
+- Real architectural openings
+- No hidden vegetation
+- No unnecessary cameras/lights
+- No broken or missing geometry
+
+The GLB should function as a clean source environment from which I can create:
+
+- StaticBody3D collision
+- MeshInstance3D nodes
+- PBR materials
+- Interactive doors
+- Interactive gates
+- FPS navigation
+- Interior gameplay
+
+14. FINAL QUALITY-CONTROL CHECK
+
+Before exporting, inspect the entire environment from:
+
+1. Outside
+2. Every major entrance
+3. Every room
+4. Every corridor
+5. Every window
+6. Every doorway
+7. Around the compound perimeter
+8. From the ground/player perspective
+
+Verify that:
+
+- The player can physically enter intended buildings.
+- Doorways are genuine holes.
+- Windows are genuine holes.
+- Interior rooms actually exist.
+- Interior walls are present.
+- No vegetation remains.
+- Doors are separate meshes.
+- Door pivots are on their hinges.
+- Gates are separate from perimeter walls.
+- Ground is separate.
+- Outer walls are separate.
+- Inner walls are separate.
+- Roofs are separate.
+- Interior floors are separate.
+- Object names are preserved.
+- UV scale is appropriate.
+- The GLB imports correctly into Godot 4.
+
+Then export the final result as:
+
+Godot4_FPS_Map.glb
+
+Do not provide a simplified visual approximation. The deliverable must be actual 3D geometry satisfying the specifications above.

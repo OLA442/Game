@@ -1,0 +1,170 @@
+PROJECT PHOENIX — FUNDAMENTAL MAP DESIGN CORRECTION
+
+Modify the existing map expansion plan to follow this exact geographical concept.
+
+1. THE ENTIRE BATTLEFIELD MUST BE ON ONE LARGE ISLAND
+
+The complete playable battlefield must occupy a large island situated in the middle of a vast river.
+
+The river must surround the island on every side.
+
+Do not design the map as interconnected mainland districts.
+
+Do not extend the playable battlefield into surrounding mainland terrain.
+
+The military compound, residential buildings, warehouses, roads, hills, checkpoints, and all other combat areas must be situated on the same main island.
+
+The island should have a natural, irregular shoreline rather than a perfect circle or rectangle.
+
+Create a believable geographical landscape with elevated terrain, beaches or muddy banks, rocky sections, and gradual transitions between the land and water.
+
+2. THE RIVER MUST APPEAR ENDLESS
+
+The surrounding river should extend toward the horizon in every direction.
+
+Players standing at the shoreline should not see an obvious opposite riverbank close to the island.
+
+The water should appear vast enough to resemble an enormous river system or inland sea.
+
+Do not create a small lake disguised with a water texture.
+
+Use a finite, optimized water system with convincing distant-water continuation, atmospheric perspective, and an appropriately designed horizon.
+
+The river surface must continue beyond the visible playable area without exposing abrupt map edges.
+
+Do not generate infinitely expanding terrain or an unlimited physics world.
+
+3. CONTINUOUSLY ANIMATED WATER
+
+The water must look alive.
+
+Implement a Godot-compatible animated water material with:
+
+- Continuously flowing surface patterns.
+- Multiple animated wave layers.
+- Moving normal maps.
+- Realistic reflections.
+- Depth-dependent water coloration.
+- Shoreline foam.
+- Ripples near the island's banks.
+- Water movement around rocks.
+- Wind-driven surface disturbances.
+- Rain splashes during thunderstorms.
+- Lightning reflections during storm matches.
+
+The water animation must continue smoothly throughout gameplay.
+
+Avoid obvious repeating patterns, frozen water, or a flat blue surface.
+
+Optimize the material for Android.
+
+4. FREE SWIMMING AWAY FROM THE ISLAND
+
+Players must be able to enter the river and swim away from the island.
+
+Do not place an invisible wall immediately outside the shoreline.
+
+Allow players to swim in every direction through the accessible water area.
+
+Implement:
+
+- Surface swimming.
+- Diving.
+- Underwater swimming.
+- Floating.
+- Treading water.
+- Surface recovery.
+- Swimming back to the island.
+- Entering and exiting water naturally.
+
+Surface swimming must have no arbitrary time limit.
+
+If underwater oxygen is implemented, it must operate independently of surface swimming.
+
+5. HANDLE THE EDGE OF THE GAME WORLD CORRECTLY
+
+The river should appear endless visually, but the technical world must remain controlled and optimized.
+
+Use appropriate world boundaries, distant-water geometry, fog or atmospheric perspective, and efficient collision handling.
+
+Do not allow players to swim indefinitely into unloaded terrain or unsupported coordinates.
+
+If a playable boundary is necessary, keep it far from the island and conceal it naturally.
+
+Do not suddenly teleport players back to the island.
+
+Use a suitable boundary or current system and communicate the rule through gameplay rather than displaying an obvious wall.
+
+Do not let distant decorative water create unnecessary physics or networking costs.
+
+6. PRESERVE THE ISLAND'S COMBAT QUALITY
+
+The island must still provide a large, varied, balanced military battlefield.
+
+Include:
+
+- A detailed central military compound.
+- Realistic barracks and command buildings.
+- Residential compounds.
+- Industrial buildings.
+- Warehouses.
+- Roads and dirt tracks.
+- Hills and elevated positions.
+- Defensive cover.
+- Bridges or piers where appropriate.
+- Multiple combat routes.
+- Properly constructed building interiors.
+
+Use realistic PBR materials and prevent repetitive textures.
+
+Ensure both teams have fair access to combat routes and objectives.
+
+Keep spawn locations away from direct enemy fire.
+
+The surrounding water must complement the battlefield rather than consume so much space that the actual combat area becomes too small.
+
+7. BUILDINGS AND SHORELINE MUST LOOK CONNECTED
+
+Buildings near the water should feel as if they were constructed on an actual island.
+
+Include appropriate shoreline details, retaining walls where necessary, paths, piers, drainage, rocks, vegetation consistent with the existing art direction, and terrain transitions.
+
+Do not make buildings float above the ground or intersect the water unnaturally.
+
+Use realistic terrain elevations and correct collision.
+
+8. WEATHER
+
+Preserve the existing server-selected sunset and thunderstorm modes.
+
+During sunset, the enormous river should reflect the warm sky.
+
+During thunderstorms, the water should become darker and more disturbed, with rain impacts, wind-driven waves, and lightning reflections.
+
+All players in the same match must share the same authoritative weather state.
+
+9. PERFORMANCE AND TESTING
+
+Preserve the existing game systems.
+
+Optimize for Android, particularly Snapdragon 732G / Adreno 618-class hardware.
+
+Test the island shoreline, water materials, swimming, collision, world boundaries, and multiplayer synchronization.
+
+Verify that players can swim away from the island and return.
+
+Verify that the horizon does not expose a square water plane or obvious world edge.
+
+Do not claim the river is endless in implementation merely because the water texture moves.
+
+FINAL REQUIREMENT
+
+The intended result is one large, realistic military island surrounded on all sides by a vast, continuously animated river that appears to extend endlessly toward the horizon.
+
+The island is the battlefield.
+
+The surrounding river is the water environment.
+
+Do not revert to an interconnected mainland map.
+
+Inspect the existing project, preserve completed work, and implement this corrected design.

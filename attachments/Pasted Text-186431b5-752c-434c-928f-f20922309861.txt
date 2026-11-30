@@ -1,0 +1,657 @@
+ULTIMATE GODOT 4 FPS GAME ENVIRONMENT BUILD SPECIFICATION
+
+Rebuild and export the supplied map as a HIGH-QUALITY, GAMEPLAY-READY GODOT 4 FPS ENVIRONMENT.
+
+This is NOT merely an architectural visualization and NOT just a static GLB.
+
+The goal is to create a clean, modular, optimized environment that can be imported into Godot 4, have PBR textures/materials assigned, and then be used as a functional FPS game level with interactive and destructible environmental objects.
+
+IMPORTANT:
+Do not sacrifice geometry quality for visual appearance.
+Do not create fake gameplay using textures.
+Do not represent openings, destruction, doors, vehicles, or props as flat planes.
+Create actual 3D geometry and organize it so Godot can control it.
+
+==================================================
+1. PRESERVE THE ORIGINAL MAP
+==================================================
+
+Preserve the original scene's:
+
+- Overall layout
+- Building locations
+- Compound walls
+- Roads
+- Pathways
+- Courtyards
+- Entrances
+- Building proportions
+- Major architectural relationships
+
+Do not redesign the map unnecessarily.
+
+Improve the geometry rather than replacing the entire design.
+
+==================================================
+2. REMOVE ALL VEGETATION
+==================================================
+
+Completely remove:
+
+- Trees
+- Bushes
+- Plants
+- Grass clumps
+- Decorative vegetation
+- Foliage cards
+- Tree trunks
+- Decorative environmental plants
+
+The final environment must contain ZERO vegetation.
+
+The ground must remain clean so I can apply my own terrain PBR textures later.
+
+==================================================
+3. REAL BUILDING INTERIORS
+==================================================
+
+Buildings must be physically modeled rather than being solid decorative blocks.
+
+Create:
+
+- Real interior floors
+- Interior walls
+- Room divisions
+- Hallways
+- Corridors
+- Real doorways
+- Real window openings
+- Interior ceilings/roof structures where appropriate
+
+Doorways must be actual openings through the wall.
+
+Windows must be actual geometric openings where appropriate.
+
+Never use:
+
+- Black rectangles
+- Fake doorway textures
+- Fake windows
+- Flat decals
+- Textured holes
+
+The FPS player must be able to physically walk through intended entrances.
+
+==================================================
+4. REQUIRED MESH ORGANIZATION
+==================================================
+
+Keep these as independent named meshes:
+
+Mesh_Ground
+Mesh_Walls_Outer
+Mesh_Walls_Inner
+Mesh_Roofs
+Mesh_Floors_Interior
+
+Do NOT merge the entire map into one mesh.
+
+The purpose is to allow independent PBR material assignment in Godot.
+
+Suggested material categories:
+
+Ground_Dirt
+Ground_Grass
+Ground_Sand
+Concrete_Outer
+Concrete_Inner
+Roof_Metal
+Floor_Tile
+Door_Wood
+Door_Metal
+Gate_Metal
+Road_Surface
+
+Do not bake the final visual appearance into the geometry.
+
+==================================================
+5. REALISTIC UV SCALE
+==================================================
+
+Prepare the environment for PBR texturing.
+
+Ground:
+
+1 meter approximately = 1 UV texture scale.
+
+Walls:
+
+Maintain consistent real-world texture scale.
+
+Floors:
+
+Use realistic tile dimensions.
+
+Roofs:
+
+Use realistic corrugated-metal or roof-material scale.
+
+Avoid severe UV stretching.
+
+Avoid giant textures stretched across entire buildings.
+
+Use clean UV islands suitable for 2K/4K PBR textures.
+
+==================================================
+6. INTERACTIVE DOORS
+==================================================
+
+Every important interactive door must be an independent mesh.
+
+Examples:
+
+Door_South_01
+Door_Main_Gate
+Door_01
+Door_02
+Door_03
+
+Each door must have its origin/pivot positioned precisely on the hinge axis.
+
+Do NOT place the pivot at the center of the door.
+
+The door should be capable of:
+
+- Opening
+- Closing
+- Rotating around the hinge
+- Being controlled by Godot
+
+If possible, include a simple open/close animation in the GLB.
+
+Use animation names such as:
+
+Door_Open
+Door_Close
+
+The final Godot hierarchy should allow a script to rotate the door without correcting its pivot.
+
+==================================================
+7. VEHICLES
+==================================================
+
+Add a reasonable number of military/civilian vehicles appropriate for an FPS combat environment.
+
+Do NOT copy copyrighted Call of Duty assets.
+
+Create ORIGINAL game-ready vehicles with a similar gameplay function to vehicles found in modern military FPS games.
+
+Examples:
+
+- Sedan
+- Pickup
+- SUV
+- Armored vehicle
+- Military truck
+- Cargo truck
+- Light tactical vehicle
+
+Vehicles must be separate objects.
+
+Example:
+
+Vehicle_Sedan_01
+Vehicle_Pickup_01
+Vehicle_Armored_01
+Vehicle_Truck_01
+
+==================================================
+8. VEHICLE DESTRUCTION SYSTEM
+==================================================
+
+Vehicles must NOT be single inseparable meshes.
+
+Separate important components such as:
+
+Vehicle_Body
+Vehicle_Wheel_FL
+Vehicle_Wheel_FR
+Vehicle_Wheel_RL
+Vehicle_Wheel_RR
+Vehicle_Glass
+Vehicle_Door_L
+Vehicle_Door_R
+Vehicle_Hood
+Vehicle_Trunk
+
+Where appropriate, create destruction-state geometry:
+
+Vehicle_Normal
+Vehicle_Damaged
+Vehicle_Destroyed
+
+The destroyed state should contain actual geometry representing:
+
+- Burned/damaged body
+- Broken windows
+- Detached or damaged parts
+- Deformed visual components
+- Smoke/fire attachment points
+- Debris pieces
+
+Do NOT simply change the vehicle's texture to make it look destroyed.
+
+==================================================
+9. VEHICLE GAMEPLAY BEHAVIOR PREPARATION
+==================================================
+
+Prepare vehicles so Godot can implement:
+
+Vehicle health:
+
+100 HP
+
+Example damage progression:
+
+100–70:
+Normal
+
+70–40:
+Damaged
+
+40–1:
+Heavily damaged
+
+0:
+Destroyed
+
+When destroyed, the vehicle should be capable of switching from its intact geometry to its destroyed geometry.
+
+The GLB must provide the necessary separate meshes and attachment points.
+
+Create named nodes/markers where possible:
+
+Explosion_Point
+Smoke_Point
+Fire_Point
+Debris_Point
+
+==================================================
+10. EXPLOSION-READY VEHICLES
+==================================================
+
+Vehicles should be prepared for a gameplay system where repeated gunfire can damage them.
+
+Example intended behavior:
+
+Player shoots vehicle
+→ vehicle health decreases
+→ visible damage state changes
+→ smoke begins
+→ vehicle becomes heavily damaged
+→ health reaches zero
+→ explosion effect triggered
+→ vehicle switches to destroyed state
+→ debris/damaged components remain
+
+Do NOT attempt to fake this with one static texture.
+
+Create actual geometry states and logical node organization.
+
+==================================================
+11. DESTRUCTIBLE FENCES
+==================================================
+
+Create fences as physically separate objects.
+
+Do NOT make an entire fence one giant mesh.
+
+Break fences into sections.
+
+Example:
+
+Fence_Section_01
+Fence_Section_02
+Fence_Section_03
+Fence_Section_04
+
+Each section should have its own pivot/origin and collision-friendly geometry.
+
+Prepare fences so Godot can implement:
+
+Normal
+→ Damaged
+→ Fallen
+
+When hit by a sufficiently strong force or armored vehicle, a section can:
+
+- Rotate
+- Break
+- Fall
+- Detach
+- Become a physics object
+
+The fence must not simply disappear.
+
+==================================================
+12. ARMOR/VEHICLE IMPACT INTERACTION
+==================================================
+
+Prepare environmental objects for impact interaction.
+
+Examples:
+
+Fence
+Barricade
+Small gate
+Light poles
+Wooden structures
+Small environmental obstacles
+
+Objects should have sensible separation so Godot can apply physics or scripted destruction.
+
+Heavy objects should require greater force.
+
+Light objects should react to smaller impacts.
+
+Do not make every environmental object destructible.
+
+Prioritize gameplay-relevant objects.
+
+==================================================
+13. DESTRUCTIBLE ENVIRONMENTAL OBJECTS
+==================================================
+
+Make a useful selection of environmental objects interactive/destructible.
+
+Examples:
+
+- Wooden fences
+- Metal fences
+- Gates
+- Barricades
+- Wooden crates
+- Concrete barriers
+- Signs
+- Light poles
+- Small sheds
+- Vehicle parts
+- Loose debris
+- Doors
+- Windows/glass
+- Small walls where structurally appropriate
+
+Do NOT make the entire map destructible.
+
+Large structural buildings and major compound walls should remain static unless specifically designed otherwise.
+
+==================================================
+14. DESTRUCTION STATES
+==================================================
+
+Where an object can be destroyed, prepare separate geometry states.
+
+Example:
+
+Crate:
+
+Crate_Intact
+Crate_Broken
+Crate_Debris
+
+Fence:
+
+Fence_Intact
+Fence_Damaged
+Fence_Fallen
+
+Vehicle:
+
+Vehicle_Intact
+Vehicle_Damaged
+Vehicle_Destroyed
+
+This allows Godot to switch states without needing to remodel the environment.
+
+==================================================
+15. ANIMATION-READY OBJECTS
+==================================================
+
+Most important interactive resources should be prepared for animation.
+
+Examples:
+
+Doors
+Gates
+Vehicle doors
+Vehicle hood
+Vehicle trunk
+Fence sections
+Gates
+Moving mechanical parts
+Destructible props
+
+Place pivots/origins correctly.
+
+Do not apply transformations destructively when the object is expected to animate.
+
+==================================================
+16. PBR-READY DESIGN
+==================================================
+
+The environment must remain mostly material-neutral.
+
+I will apply my own PBR materials later.
+
+Prepare geometry for:
+
+- Albedo
+- Normal
+- Roughness
+- Metallic
+- Ambient Occlusion
+
+Do not rely on baked colors to make the environment look good.
+
+The geometry must still look structurally correct when rendered with simple grey materials.
+
+==================================================
+17. COLLISION-FRIENDLY GEOMETRY
+==================================================
+
+Geometry must be suitable for Godot 4 collision generation.
+
+Avoid:
+
+- Invisible blocking geometry
+- Random internal surfaces
+- Duplicate walls
+- Overlapping floors
+- Broken doorway geometry
+- Non-manifold architectural geometry
+- Z-fighting
+- Extremely dense unnecessary topology
+
+Separate visual meshes from objects that need independent physics whenever appropriate.
+
+==================================================
+18. GAMEPLAY MARKERS
+==================================================
+
+Where supported by the GLB format/workflow, create clearly named empty/helper nodes or attachment points for gameplay effects.
+
+Examples:
+
+PlayerSpawn
+Explosion_Point
+Smoke_Point
+Fire_Point
+Debris_Point
+Vehicle_Interaction_Point
+Door_Interaction_Point
+
+If GLB export cannot preserve a particular Godot-specific helper node, preserve the equivalent transform/object as a clearly named mesh or dummy object so it can be converted in Godot.
+
+==================================================
+19. REQUIRED HIERARCHY
+==================================================
+
+Use a structure similar to:
+
+Environment
+|
+├── Mesh_Ground
+├── Mesh_Walls_Outer
+├── Mesh_Walls_Inner
+├── Mesh_Roofs
+├── Mesh_Floors_Interior
+|
+├── Doors
+│   ├── Door_South_01
+│   ├── Door_Main_Gate
+│   ├── Door_01
+│   └── Door_02
+|
+├── Vehicles
+│   ├── Vehicle_Sedan_01
+│   ├── Vehicle_Pickup_01
+│   ├── Vehicle_Armored_01
+│   └── Vehicle_Truck_01
+|
+├── Destructibles
+│   ├── Fence_Section_01
+│   ├── Fence_Section_02
+│   ├── Barricade_01
+│   ├── Crate_01
+│   └── Gate_01
+|
+└── Gameplay_Points
+    ├── PlayerSpawn
+    ├── Explosion_Point
+    ├── Smoke_Point
+    └── Fire_Point
+
+Keep naming consistent.
+
+==================================================
+20. PERFORMANCE
+==================================================
+
+This must be a real-time FPS environment.
+
+Do not create absurdly dense geometry.
+
+Use:
+
+- Reasonable polygon counts
+- Reusable modular pieces
+- Efficient topology
+- Separate meshes only where gameplay/material/animation requires separation
+- Appropriate level-of-detail thinking
+
+Do not turn every tiny polygon into a separate mesh.
+
+The environment must be detailed enough to look good after PBR texturing but optimized enough to function as a game environment.
+
+==================================================
+21. NO FAKE COMPLETENESS
+==================================================
+
+Do not claim a feature is implemented if only a visual placeholder exists.
+
+For example:
+
+A black rectangle is NOT a window opening.
+
+A texture of a broken car is NOT vehicle destruction.
+
+A door mesh without a hinge pivot is NOT an animation-ready door.
+
+A fence disappearing is NOT a falling fence.
+
+A single combined mesh is NOT a modular environment.
+
+Build the actual underlying geometry needed for these systems.
+
+==================================================
+22. GODOT 4 DELIVERABLE
+==================================================
+
+The primary deliverable must be:
+
+Godot4_FPS_Environment.glb
+
+It must import cleanly into Godot 4.
+
+The GLB must preserve:
+
+- Mesh separation
+- Object names
+- Transforms
+- Pivots
+- UVs
+- Material slots
+- Animations where supported
+- Destruction-state geometry
+- Separate interactive objects
+
+If your environment supports generating accompanying Godot files, also create:
+
+Godot4_FPS_Environment.tscn
+
+and appropriate scripts for:
+
+- Door interaction
+- Vehicle health
+- Vehicle destruction
+- Fence impact
+- Destructible-object state switching
+
+However, do NOT sacrifice the GLB export if those additional files cannot be generated.
+
+==================================================
+23. FINAL VALIDATION
+==================================================
+
+Before exporting, inspect the actual generated scene.
+
+Verify:
+
+[ ] No vegetation remains
+[ ] Buildings have real interiors
+[ ] Doorways are real openings
+[ ] Windows are real openings
+[ ] Interior walls exist
+[ ] Ground is separate
+[ ] Outer walls are separate
+[ ] Inner walls are separate
+[ ] Roofs are separate
+[ ] Interior floors are separate
+[ ] Doors are separate
+[ ] Door pivots are on hinges
+[ ] Gates are separate
+[ ] Vehicles are separate
+[ ] Vehicle components are separated where needed
+[ ] Destruction states exist
+[ ] Fences are sectioned
+[ ] Fence sections can be made to fall
+[ ] Destructible objects have separate geometry
+[ ] Gameplay attachment points exist where possible
+[ ] UV scale is realistic
+[ ] PBR material assignment is possible
+[ ] No unnecessary decorative vegetation exists
+[ ] No fake openings are being used
+[ ] No major accidental collision blockers exist
+[ ] GLB imports correctly
+
+Do not merely describe these checks.
+
+Actually inspect and correct the geometry before exporting.
+
+FINAL OUTPUT:
+
+Export the completed environment as:
+
+Godot4_FPS_Environment.glb
+
+The result should be a clean greybox/modular environment where I can apply high-quality PBR materials and then connect the provided objects to Godot 4 gameplay systems.
